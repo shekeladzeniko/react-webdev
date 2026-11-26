@@ -6,7 +6,7 @@ import TabButton from "./components/tabbutton";
 import { useState } from "react";
 
 function App() {
-  const [selectedTopic, setSelectedTopic] = useState("components");
+  const [selectedTopic, setSelectedTopic] = useState();
 
   function handleClick(value) {
     setSelectedTopic(value);
@@ -35,7 +35,9 @@ function App() {
             <TabButton onSelect={() => handleClick("Props")}>Props</TabButton>
             <TabButton onSelect={() => handleClick("State")}>State</TabButton>
           </menu>
-
+        </section>
+        {!selectedTopic ? <p>please choose a topic</p> : null}
+        {selectedTopic ? (
           <div id="tab-content">
             <h3>{EXAMPLES[selectedTopic].title}</h3>
             <p>{EXAMPLES[selectedTopic].description}</p>
@@ -43,7 +45,7 @@ function App() {
               <code>{EXAMPLES[selectedTopic].code}</code>
             </pre>
           </div>
-        </section>
+        ) : null}
       </main>
       {selectedTopic}
     </div>
