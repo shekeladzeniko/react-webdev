@@ -1,22 +1,26 @@
 import { useState } from "react";
 
-export default function Player({Name, Symbol}) {
-    const [isEdit, setisEdit] = useState(false);
-    
-    function handleClick(){
-        setisEdit(true)
-        
-    }
-    
-    return (
+export default function Player({ name, symbol }) {
+  const [isEditing, setIsEditing] = useState(false);
+
+  function handleClick() {
+    setIsEditing(true);
+  }
+
+  let playerName = <span className="player-name">{name}</span>;
+
+  if (isEditing) {
+    playerName = <input type="text"></input>;
+  }
+
+  return (
     <li>
-          <span className="player">
-          <span className="player-name">{Name}</span>
-          <span className="player-symbol">{Symbol}</span>
-          </span>
-          {! ? setisEdit(true) : setisEdit(false) }
-          {selectedTopic ? ()}
-          <button onlick={handleClick}>EDIT</button>
+      <span className="player">
+        {playerName}
+        <span className="player-symbol">{symbol}</span>
+      </span>
+
+      <button onClick={handleClick}>{isEditing ? "Save" : "Edit"}</button>
     </li>
-    )
+  );
 }
