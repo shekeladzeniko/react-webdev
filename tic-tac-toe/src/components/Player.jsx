@@ -3,14 +3,10 @@ import { useState } from "react";
 export default function Player({ name, symbol }) {
   const [isEditing, setIsEditing] = useState(false);
 
-  function handleClick() {
-    setIsEditing(true);
-  }
-
   let playerName = <span className="player-name">{name}</span>;
 
   if (isEditing) {
-    playerName = <input type="text"></input>;
+    playerName = <input type="text" required />;
   }
 
   return (
@@ -19,8 +15,9 @@ export default function Player({ name, symbol }) {
         {playerName}
         <span className="player-symbol">{symbol}</span>
       </span>
-
-      <button onClick={handleClick}>{isEditing ? "Save" : "Edit"}</button>
+      <button onClick={() => setIsEditing((prev) => !prev)}>
+        {isEditing ? "save" : "edit"}
+      </button>
     </li>
   );
 }
